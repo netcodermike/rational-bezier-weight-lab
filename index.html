@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Move quadratic Bézier control points and adjust their weights to see how the curve bends.">
+  <title>Rational Bézier Weight Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab bezier">
+  <div class="intro"><div><h1>Rational Bézier Weight Lab</h1><p>Move quadratic Bézier control points and adjust their weights to see how the curve bends.</p></div><a href="https://github.com/netcodermike/rational-bezier-weight-lab">Project source ↗</a></div>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Weighted curve and control triangle</h2>
+      <svg id="plot" class="plot" viewBox="0 0 600 360" role="img" aria-label="A rational quadratic Bézier curve and its control points, with the unweighted curve drawn for comparison"></svg>
+      <dl id="stats" class="stats"></dl>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-label="Experiment controls">
+      <h2>Controls</h2>
+
+        <div id="points"></div>
+        <label>Inspect t <output id="parameter-value"></output><input id="parameter" type="range" min="0" max="1" step="0.01" value=".50"></label>
+        <label class="check"><input id="reference" type="checkbox" checked> Show unweighted curve</label>
+        <div class="actions"><button id="arc" type="button">Quarter-circle example</button><button id="reset" type="button">Reset</button></div>
+      <details><summary>How it works</summary><p>The curve divides the weighted sum of the three control points by the sum of their current weights. All weights are positive, so the point stays inside the control triangle.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
